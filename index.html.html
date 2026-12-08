@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Absensi Mahasiswa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f6f8;
+      color: #1f2937;
+    }
+
+    .hero {
+      position: relative;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      text-align: center;
+      padding: 52px 20px 40px;
+    }
+
+    /* Tombol sampah di pojok kiri atas */
+    .btn-sampah-pojok {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-sampah-pojok:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .badge-sampah {
+      background-color: #ef4444;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      color: #1e3a8a;
+    }
+
+    .header-aksi {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ekspor {
+      background-color: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-ekspor:hover {
+      background-color: #bbf7d0;
+    }
+
+    .btn-hapus-semua {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-hapus-semua:hover {
+      background-color: #fecaca;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-group input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn-tambah {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-tambah:hover {
+      background-color: #172554;
+    }
+
+    .kosong-info {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 14px;
+      padding: 16px 0;
+    }
+
+    .item-absen {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #e5e7eb;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-absen:last-child {
+      border-bottom: none;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info .nim {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .info .waktu-absen {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .aksi {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-status {
+      padding: 8px 14px;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      color: #374151;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 14px;
+    }
+
+    .btn-status.aktif-hadir {
+      background-color: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-status.aktif-tidak {
+      background-color: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-hapus-item {
+      padding: 8px 12px;
+      border: 1px solid #fecaca;
+      background-color: #fff5f5;
+      color: #b91c1c;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-hapus-item:hover {
+      background-color: #fee2e2;
+    }
+
+    /* Panel / Modal Riwayat Hapus */
+    .modal-sampah {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-sampah.aktif {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-kotak {
+      width: 100%;
+      max-width: 680px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 30px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .modal-atas h2 {
+      color: #1e3a8a;
+      font-size: 19px;
+    }
+
+    .btn-tutup {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-tutup:hover {
+      background-color: #e5e7eb;
+    }
+
+    .btn-pulihkan {
+      padding: 7px 12px;
+      border: 1px solid #bbf7d0;
+      background-color: #dcfce7;
+      color: #15803d;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn-pulihkan:hover {
+      background-color: #bbf7d0;
+    }
+
+    .btn-hapus-permanen {
+      padding: 7px 12px;
+      border: 1px solid #fecaca;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn-hapus-permanen:hover {
+      background-color: #fecaca;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 54px 16px 32px;
+      }
+
+      .hero h1 {
+        font-size: 22px;
+      }
+
+      .btn-sampah-pojok {
+        top: 10px;
+        left: 10px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      main {
+        margin: 16px auto;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .form-group {
+        flex-direction: column;
+      }
+
+      .form-group input,
+      .btn-tambah {
+        width: 100%;
+      }
+
+      .item-absen {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .aksi {
+        width: 100%;
+      }
+
+      .btn-status {
+        flex: 1;
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      .btn-hapus-item,
+      .btn-pulihkan,
+      .btn-hapus-permanen {
+        padding: 9px 10px;
+      }
+
+      .modal-kotak {
+        padding: 16px;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <button type="button" class="btn-sampah-pojok" onclick="bukaSampah()">
+      🗑 Sampah <span id="jumlahSampah" class="badge-sampah">0</span>
+    </button>
+    <h1>Absensi Perkuliahan</h1>
+    <p>Masukkan Nama dan NIM, lalu pilih status kehadiran.</p>
+  </header>
+
+  <main>
+    <!-- Form Tambah Mahasiswa -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Input Data Mahasiswa</h2>
+      </div>
+      <div class="form-group">
+        <input
+          type="text"
+          id="inputNama"
+          placeholder="Masukkan Nama Lengkap (tanpa angka)"
+          oninput="this.value = this.value.replace(/[0-9]/g, '')"
+        >
+        <input
+          type="text"
+          id="inputNim"
+          placeholder="Masukkan NIM (maks. 10 huruf/angka)"
+          maxlength="10"
+          oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')"
+        >
+        <button type="button" class="btn-tambah" onclick="tambahMahasiswa()">Tambah ke Daftar</button>
+      </div>
+    </section>
+
+    <!-- Daftar Absensi -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Daftar Kehadiran</h2>
+        <div class="header-aksi">
+          <button type="button" class="btn-ekspor" onclick="unduhCSV()">⬇ Unduh Rekap (CSV/Excel)</button>
+          <button type="button" class="btn-hapus-semua" onclick="hapusSemuaData()">Hapus Semua</button>
+        </div>
+      </div>
+      <div id="daftarAbsensi"></div>
+    </section>
+  </main>
+
+  <!-- Modal Riwayat Hapus (Sampah) -->
+  <div id="modalSampah" class="modal-sampah" onclick="tutupSampahLuar(event)">
+    <div class="modal-kotak">
+      <div class="modal-atas">
+        <h2>🗑 Riwayat Hapus (Sampah)</h2>
+        <div class="header-aksi">
+          <button type="button" class="btn-hapus-permanen" onclick="kosongkanSampahPermanen()">Kosongkan Permanen</button>
+          <button type="button" class="btn-tutup" onclick="tutupSampah()">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="daftarSampah"></div>
+    </div>
+  </div>
+
+  <script>
+    const KUNCI_PENYIMPANAN = 'data_absensi_mahasiswa_v1';
+    const KUNCI_SAMPAH = 'sampah_absensi_mahasiswa_v1';
+
+    let dataAbsensi = JSON.parse(localStorage.getItem(KUNCI_PENYIMPANAN)) || [];
+    let dataSampah = JSON.parse(localStorage.getItem(KUNCI_SAMPAH)) || [];
+
+    function simpanKeStorage() {
+      localStorage.setItem(KUNCI_PENYIMPANAN, JSON.stringify(dataAbsensi));
+      localStorage.setItem(KUNCI_SAMPAH, JSON.stringify(dataSampah));
+      perbaruiBadgeSampah();
+    }
+
+    function perbaruiBadgeSampah() {
+      document.getElementById('jumlahSampah').textContent = dataSampah.length;
+    }
+
+    function ambilWaktuSekarang() {
+      const sekarang = new Date();
+      const daftarBulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      const tanggal = sekarang.getDate();
+      const bulan = daftarBulan[sekarang.getMonth()];
+      const tahun = sekarang.getFullYear();
+      const jam = String(sekarang.getHours()).padStart(2, '0');
+      const menit = String(sekarang.getMinutes()).padStart(2, '0');
+      const detik = String(sekarang.getSeconds()).padStart(2, '0');
+
+      return `${tanggal} ${bulan} ${tahun}, Pukul ${jam}:${menit}:${detik}`;
+    }
+
+    function formatTeksStatus(mhs) {
+      if (mhs.status === 'hadir') {
+        return `Hadir pada: ${mhs.waktu}`;
+      } else if (mhs.status === 'tidak') {
+        return 'Status: Tidak Hadir';
+      }
+      return 'Status: Belum absen';
+    }
+
+    function renderDaftar() {
+      const daftar = document.getElementById('daftarAbsensi');
+      daftar.innerHTML = '';
+
+      if (dataAbsensi.length === 0) {
+        daftar.innerHTML = '<p class="kosong-info">Belum ada data mahasiswa. Silakan tambah di atas.</p>';
+        return;
+      }
+
+      dataAbsensi.forEach((mhs, index) => {
+        const kelasHadir = mhs.status === 'hadir' ? 'btn-status aktif-hadir' : 'btn-status';
+        const kelasTidak = mhs.status === 'tidak' ? 'btn-status aktif-tidak' : 'btn-status';
+
+        const item = document.createElement('div');
+        item.className = 'item-absen';
+        item.innerHTML = `
+          <div class="info">
+            <strong>${mhs.nama}</strong>
+            <span class="nim">NIM: ${mhs.nim}</span>
+            <span class="waktu-absen">${formatTeksStatus(mhs)}</span>
+          </div>
+          <div class="aksi">
+            <button type="button" class="${kelasHadir}" onclick="pilihStatus(${index}, 'hadir')">✓ Hadir</button>
+            <button type="button" class="${kelasTidak}" onclick="pilihStatus(${index}, 'tidak')">✕ Tidak Hadir</button>
+            <button type="button" class="btn-hapus-item" onclick="hapusSatuData(${index})">Hapus</button>
+          </div>
+        `;
+        daftar.appendChild(item);
+      });
+    }
+
+    function renderSampah() {
+      const wadah = document.getElementById('daftarSampah');
+      wadah.innerHTML = '';
+
+      if (dataSampah.length === 0) {
+        wadah.innerHTML = '<p class="kosong-info">Riwayat sampah masih kosong.</p>';
+        return;
+      }
+
+      dataSampah.forEach((itemSampah, index) => {
+        const mhs = itemSampah.data;
+        const row = document.createElement('div');
+        row.className = 'item-absen';
+        row.innerHTML = `
+          <div class="info">
+            <strong>${mhs.nama}</strong>
+            <span class="nim">NIM: ${mhs.nim}</span>
+            <span class="waktu-absen">${formatTeksStatus(mhs)} • Dihapus: ${itemSampah.dihapusPada}</span>
+          </div>
+          <div class="aksi">
+            <button type="button" class="btn-pulihkan" onclick="pulihkanData(${index})">↩ Pulihkan</button>
+            <button type="button" class="btn-hapus-permanen" onclick="hapusPermanenSatu(${index})">🗑 Hapus Permanen</button>
+          </div>
+        `;
+        wadah.appendChild(row);
+      });
+    }
+
+    function pilihStatus(index, status) {
+      dataAbsensi[index].status = status;
+      if (status === 'hadir') {
+        dataAbsensi[index].waktu = ambilWaktuSekarang();
+      } else {
+        dataAbsensi[index].waktu = '';
+      }
+
+      simpanKeStorage();
+      renderDaftar();
+    }
+
+    function tambahMahasiswa() {
+      const nama = document.getElementById('inputNama').value.trim();
+      const nim = document.getElementById('inputNim').value.trim();
+
+      if (nama === '' || nim === '') {
+        alert('Nama dan NIM harus diisi dulu!');
+        return;
+      }
+
+      if (/[0-9]/.test(nama)) {
+        alert('Nama lengkap tidak boleh mengandung angka!');
+        return;
+      }
+
+      if (nim.length > 10 || !/^[a-zA-Z0-9]+$/.test(nim)) {
+        alert('NIM maksimal 10 karakter dan hanya boleh huruf atau angka!');
+        return;
+      }
+
+      dataAbsensi.push({
+        nama: nama,
+        nim: nim,
+        status: 'belum',
+        waktu: ''
+      });
+
+      simpanKeStorage();
+      renderDaftar();
+
+      document.getElementById('inputNama').value = '';
+      document.getElementById('inputNim').value = '';
+    }
+
+    function hapusSatuData(index) {
+      const namaTarget = dataAbsensi[index].nama;
+      const yakin = confirm(`Pindahkan data "${namaTarget}" ke riwayat sampah?`);
+      if (yakin) {
+        const [dihapus] = dataAbsensi.splice(index, 1);
+        dataSampah.unshift({
+          data: dihapus,
+          dihapusPada: ambilWaktuSekarang()
+        });
+        simpanKeStorage();
+        renderDaftar();
+        renderSampah();
+      }
+    }
+
+    function hapusSemuaData() {
+      if (dataAbsensi.length === 0) return;
+      const yakin = confirm('Pindahkan semua data absensi ke riwayat sampah?');
+      if (yakin) {
+        const waktuHapus = ambilWaktuSekarang();
+        const dipindahkan = dataAbsensi.map(mhs => ({
+          data: mhs,
+          dihapusPada: waktuHapus
+        }));
+        dataSampah = [...dipindahkan, ...dataSampah];
+        dataAbsensi = [];
+        simpanKeStorage();
+        renderDaftar();
+        renderSampah();
+      }
+    }
+
+    function pulihkanData(index) {
+      const [dipulihkan] = dataSampah.splice(index, 1);
+      dataAbsensi.push(dipulihkan.data);
+      simpanKeStorage();
+      renderDaftar();
+      renderSampah();
+    }
+
+    function hapusPermanenSatu(index) {
+      const namaTarget = dataSampah[index].data.nama;
+      const yakin = confirm(`Hapus permanen data "${namaTarget}"? Data tidak bisa dipulihkan lagi.`);
+      if (yakin) {
+        dataSampah.splice(index, 1);
+        simpanKeStorage();
+        renderSampah();
+      }
+    }
+
+    function kosongkanSampahPermanen() {
+      if (dataSampah.length === 0) return;
+      const yakin = confirm('Kosongkan semua isi sampah secara permanen? Data tidak bisa dipulihkan lagi.');
+      if (yakin) {
+        dataSampah = [];
+        simpanKeStorage();
+        renderSampah();
+      }
+    }
+
+    function bukaSampah() {
+      renderSampah();
+      document.getElementById('modalSampah').classList.add('aktif');
+    }
+
+    function tutupSampah() {
+      document.getElementById('modalSampah').classList.remove('aktif');
+    }
+
+    function tutupSampahLuar(event) {
+      if (event.target.id === 'modalSampah') {
+        tutupSampah();
+      }
+    }
+
+    function unduhCSV() {
+      if (dataAbsensi.length === 0) {
+        alert('Belum ada data absensi untuk diunduh!');
+        return;
+      }
+
+      const baris = ['No;Nama Lengkap;NIM;Status Kehadiran;Waktu Hadir'];
+
+      dataAbsensi.forEach((mhs, index) => {
+        let labelStatus = 'Belum Absen';
+        if (mhs.status === 'hadir') labelStatus = 'Hadir';
+        if (mhs.status === 'tidak') labelStatus = 'Tidak Hadir';
+
+        const waktu = mhs.status === 'hadir' ? mhs.waktu : '-';
+        const namaAman = `"${mhs.nama.replace(/"/g, '""')}"`;
+
+        baris.push(`${index + 1};${namaAman};${mhs.nim};${labelStatus};${waktu}`);
+      });
+
+      const isiCSV = '\uFEFF' + baris.join('\n');
+      const blob = new Blob([isiCSV], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const tanggalFile = new Date().toISOString().slice(0, 10);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Rekap_Absensi_${tanggalFile}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    perbaruiBadgeSampah();
+    renderDaftar();
+  </script>
+</body>
+</html>
